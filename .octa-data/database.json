@@ -1,0 +1,313 @@
+{
+  "profiles": [
+    {
+      "id": "00000000-0000-4000-8000-000000000001",
+      "email": "admin@octa-security.io",
+      "fullName": "Anurag Sharma (Octa Admin)",
+      "passwordHash": "4f08482d6ab60f2161919958a6b533f32b579af660c71a52040121ed737cc7235152b5c8801b03079c2ad291247a79b3eb1f540ff14a4c8de4d294d77d10b3e3",
+      "passwordSalt": "0ed3e3ec6e6cd5986e760f49bf3985a4",
+      "avatarUrl": "",
+      "role": "admin",
+      "status": "active",
+      "emailVerified": true,
+      "createdAt": "2026-11-07T18:52:02.508Z",
+      "updatedAt": "2026-12-07T16:52:02.508Z"
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "email": "aarav.mehta@octa-security.io",
+      "fullName": "Aarav Mehta",
+      "passwordHash": "02f320ddbed2ca0f0b38375e909a52e58ad66807a3126185abe67d7d62294572aa52e96a8fd03b5d16ae0489f91f6b290bf31d979dd34856107a0c0fa523bd82",
+      "passwordSalt": "c6273141f07eaf72ff1dc18901b0e6b3",
+      "avatarUrl": "",
+      "role": "analyst",
+      "status": "active",
+      "emailVerified": true,
+      "createdAt": "2026-11-23T18:52:02.508Z",
+      "updatedAt": "2026-12-07T17:52:02.508Z"
+    }
+  ],
+  "scans": [
+    {
+      "success": true,
+      "scanId": "OCTA-URL-2CEBA8",
+      "scanType": "url",
+      "target": "https://secure-bank-verification-example.com/kyc-login",
+      "verdict": "HIGH RISK",
+      "trustScore": 32,
+      "severity": "HIGH",
+      "confidence": "MEDIUM",
+      "summary": "High-severity fraud indicators detected across 2 technical and heuristic checks.",
+      "findings": [
+        {
+          "title": "Multi-Token Credential Harvesting Lexical Pattern",
+          "description": "Hostname combines high-risk financial/authentication lures (secure, bank, verification, kyc) with 3 hyphens.",
+          "severity": "CRITICAL",
+          "source": "Lexical Phishing Classifier"
+        },
+        {
+          "title": "Deceptive Financial Portal Impersonation",
+          "description": "Domain structure mimics an institutional netbanking or KYC verification gateway outside official banking registries.",
+          "severity": "CRITICAL",
+          "source": "Static URL Heuristic Engine"
+        }
+      ],
+      "technicalDetails": {
+        "protocol": "HTTPS",
+        "hostname": "secure-bank-verification-example.com",
+        "tld": ".com",
+        "path": "/kyc-login",
+        "hyphenCount": 3,
+        "subdomainDepth": 0,
+        "isHttps": true,
+        "hasPunycode": false,
+        "matchedKeywords": [
+          "secure",
+          "bank",
+          "verification",
+          "kyc",
+          "login"
+        ],
+        "externalIntelligence": {
+          "httpProbe": {
+            "status": "unreachable_or_timed_out",
+            "note": "fetch failed"
+          },
+          "googleSafeBrowsing": {
+            "status": "awaiting_api_key",
+            "envVar": "GOOGLE_SAFE_BROWSING_API_KEY"
+          },
+          "virusTotal": {
+            "status": "awaiting_api_key",
+            "envVar": "VIRUSTOTAL_API_KEY"
+          },
+          "urlhaus": {
+            "status": "awaiting_api_key",
+            "envVar": "URLHAUS_API_KEY"
+          }
+        },
+        "aiEngine": {
+          "configured": true,
+          "executed": false,
+          "note": "{\"error\":{\"code\":503,\"message\":\"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\"status\":\"UNAVAILABLE\"}}"
+        }
+      },
+      "recommendations": [
+        "Do not enter credentials, OTPs, netbanking passwords, or card CVV numbers on unverified domains.",
+        "Verify the website address manually through the institution’s official bookmark or mobile app."
+      ],
+      "sources": [
+        "Static URL Heuristic Engine"
+      ],
+      "timestamp": "2026-12-07T18:52:29.744Z",
+      "userId": null
+    },
+    {
+      "success": true,
+      "scanId": "OCTA-URL-849201",
+      "scanType": "url",
+      "target": "https://secure-bank-verification-example.com",
+      "verdict": "CRITICAL",
+      "trustScore": 16,
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "summary": "High-confidence credential harvesting & multi-hyphen financial phishing URL identified.",
+      "findings": [
+        {
+          "title": "Multi-Token Credential Harvesting Lexical Pattern",
+          "description": "Hostname combines high-risk financial/authentication lures (secure, bank, verification) with 3 hyphens.",
+          "severity": "CRITICAL",
+          "source": "Lexical Phishing Classifier"
+        },
+        {
+          "title": "Deceptive Financial Portal Impersonation",
+          "description": "Domain structure mimics an institutional netbanking verification gateway outside official banking domains.",
+          "severity": "HIGH",
+          "source": "Static URL Heuristic Engine"
+        }
+      ],
+      "technicalDetails": {
+        "protocol": "HTTPS",
+        "hostname": "secure-bank-verification-example.com",
+        "hyphenCount": 3,
+        "isHttps": true
+      },
+      "recommendations": [
+        "Do not enter credentials, OTPs, netbanking passwords, or card CVV numbers on this URL.",
+        "Verify the website through your bank’s official domain or mobile app.",
+        "Report financial fraud through India’s 1930 helpline or cybercrime.gov.in."
+      ],
+      "sources": [
+        "Static URL Heuristic Engine",
+        "Lexical Phishing Classifier"
+      ],
+      "timestamp": "2026-12-07T18:10:02.508Z",
+      "userId": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "success": true,
+      "scanId": "OCTA-APK-773190",
+      "scanType": "apk",
+      "target": "SBI_KYC_QuickUpdate_v4.2.apk",
+      "verdict": "CRITICAL",
+      "trustScore": 12,
+      "severity": "CRITICAL",
+      "confidence": "HIGH",
+      "summary": "Malicious sideloaded KYC package pattern requesting SMS interception and Accessibility control.",
+      "findings": [
+        {
+          "title": "Suspicious Financial / KYC Sideloaded Package Pattern",
+          "description": "Package identifier \"SBI_KYC_QuickUpdate_v4.2.apk\" mimics a banking KYC utility distributed via sideloading lures.",
+          "severity": "CRITICAL",
+          "source": "APK Threat Signature Heuristics"
+        },
+        {
+          "title": "High-Risk Android Permission: READ_SMS & BIND_ACCESSIBILITY_SERVICE",
+          "description": "Allows silent interception of incoming banking 2FA SMS messages and screen-scraping of UPI PIN pads.",
+          "severity": "CRITICAL",
+          "source": "Static APK Manifest & Binary Inspector"
+        }
+      ],
+      "technicalDetails": {
+        "fileName": "SBI_KYC_QuickUpdate_v4.2.apk",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "detectedPermissions": [
+          "android.permission.READ_SMS",
+          "android.permission.BIND_ACCESSIBILITY_SERVICE"
+        ]
+      },
+      "recommendations": [
+        "Never sideload APK files received over WhatsApp, SMS, or Telegram.",
+        "If installed, enable Airplane Mode, revoke Accessibility permissions, and uninstall immediately."
+      ],
+      "sources": [
+        "Static APK Manifest & Binary Inspector",
+        "APK Threat Signature Heuristics"
+      ],
+      "timestamp": "2026-12-07T17:02:02.508Z",
+      "userId": "00000000-0000-4000-8000-000000000002"
+    },
+    {
+      "success": true,
+      "scanId": "OCTA-URL-612044",
+      "scanType": "url",
+      "target": "https://npci.org.in",
+      "verdict": "SAFE / NO KNOWN THREAT DETECTED",
+      "trustScore": 96,
+      "severity": "LOW",
+      "confidence": "HIGH",
+      "summary": "No phishing, typosquatting, or transport anomalies detected on official institutional domain.",
+      "findings": [
+        {
+          "title": "Encrypted HTTPS Transport Verified",
+          "description": "Target uses standard HTTPS transport with an official institutional hostname.",
+          "severity": "LOW",
+          "source": "Static URL Heuristic Engine"
+        }
+      ],
+      "technicalDetails": {
+        "protocol": "HTTPS",
+        "hostname": "npci.org.in",
+        "hyphenCount": 0,
+        "isHttps": true
+      },
+      "recommendations": [
+        "Always verify the browser address bar matches the exact official domain before signing in."
+      ],
+      "sources": [
+        "Static URL Heuristic Engine"
+      ],
+      "timestamp": "2026-12-07T14:52:02.508Z",
+      "userId": "00000000-0000-4000-8000-000000000001"
+    }
+  ],
+  "threatReports": [
+    {
+      "threatId": "OCTA-INTEL-9104",
+      "threatName": "Ephemeral Netbanking KYC Phishing Cluster",
+      "category": "Phishing Campaign",
+      "target": "https://secure-bank-verification-example.com",
+      "source": "OCTA Threat Lab (Verified)",
+      "severity": "CRITICAL",
+      "isVerified": true,
+      "description": "Multi-hyphen typosquatted netbanking portal harvesting OTPs and customer IDs via deceptive KYC expiration banners.",
+      "updatedAt": "2026-12-07T18:34:02.508Z"
+    },
+    {
+      "threatId": "OCTA-INTEL-9098",
+      "threatName": "Sideloaded Banking Trojan (SBI_KYC_QuickUpdate.apk)",
+      "category": "Malicious Android APK",
+      "target": "SBI_KYC_QuickUpdate_v4.2.apk",
+      "source": "OCTA Mobile Forensics (Verified)",
+      "severity": "CRITICAL",
+      "isVerified": true,
+      "description": "Unsigned Android APK requesting READ_SMS and BIND_ACCESSIBILITY_SERVICE to intercept 2FA OTPs.",
+      "updatedAt": "2026-12-07T18:04:02.508Z"
+    },
+    {
+      "threatId": "OCTA-INTEL-9072",
+      "threatName": "\"Digital Arrest\" IVR & Skype Coercion Script",
+      "category": "Voice & Call Scam",
+      "target": "+91 98920-04419",
+      "source": "I4C / 1930 Advisory Feed (Verified)",
+      "severity": "CRITICAL",
+      "isVerified": true,
+      "description": "Automated IVR funnel impersonating customs and cyber-crime officials with fraudulent arrest warrants.",
+      "updatedAt": "2026-12-07T17:17:02.508Z"
+    }
+  ],
+  "communityReports": [
+    {
+      "reportId": "OCTA-COMM-4410",
+      "userId": "00000000-0000-4000-8000-000000000002",
+      "reporterName": "Aarav Mehta",
+      "category": "Fraudulent Website",
+      "target": "https://pan-aadhaar-link-portal.top",
+      "description": "Received SMS claiming PAN card will be deactivated today unless updated on this .top domain.",
+      "evidenceReference": "SMS header + URL screenshot",
+      "status": "verified",
+      "timestamp": "2026-12-07T17:37:02.508Z"
+    },
+    {
+      "reportId": "OCTA-COMM-4418",
+      "userId": null,
+      "reporterName": "Community Member",
+      "category": "Fake Payment Request",
+      "target": "UPI_Receipt_UTR_409188210492.png",
+      "description": "Buyer sent a forged ₹48,500 UPI screenshot with mismatched font kerning on the amount line.",
+      "evidenceReference": "UPI_Receipt_UTR_409188210492.png",
+      "status": "pending",
+      "timestamp": "2026-12-07T18:22:02.508Z"
+    }
+  ],
+  "reviews": [
+    {
+      "reviewId": "OCTA-REV-8821",
+      "userId": "00000000-0000-4000-8000-000000000002",
+      "userName": "Aarav Mehta",
+      "userEmail": "aarav.mehta@octa-security.io",
+      "overallRating": 5,
+      "easeOfUseRating": 5,
+      "accuracyRating": 5,
+      "category": "Fraud Detection Accuracy",
+      "writtenReview": "Flagged an ephemeral netbanking phishing link and explained the lexical and transport indicators clearly enough to share directly with non-technical stakeholders.",
+      "improvementSuggestions": "Add bulk CSV URL upload for SOC batch triage.",
+      "isVisible": true,
+      "timestamp": "2026-12-07T16:52:02.508Z"
+    },
+    {
+      "reviewId": "OCTA-REV-8814",
+      "userId": "00000000-0000-4000-8000-000000000001",
+      "userName": "Priya Nair",
+      "userEmail": "priya.nair@octa-security.io",
+      "overallRating": 5,
+      "easeOfUseRating": 5,
+      "accuracyRating": 4,
+      "category": "User Experience",
+      "writtenReview": "The unified 5-vector workstation and standardized trust score reports save significant time when investigating suspicious APK packages and SMS lures.",
+      "improvementSuggestions": "Include dark/light theme persistence across devices.",
+      "isVisible": true,
+      "timestamp": "2026-12-07T13:12:02.508Z"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "appId": "io.octasecurity.platform",
+  "appName": "OCTA Fraud Intelligence",
+  "webDir": "public",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#020617"
+    }
+  }
+}

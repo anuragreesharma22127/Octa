@@ -1,0 +1,17 @@
+{
+  "name": "OCTA — Multi-Vector Fraud Intelligence Platform",
+  "short_name": "OCTA",
+  "description": "Enterprise cybersecurity and multi-vector fraud detection platform for inspecting suspicious URLs, Android APKs, payment screenshots, voice calls, and SMS/email lures.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "/octa-shield.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

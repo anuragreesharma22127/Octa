@@ -1,0 +1,6 @@
+{
+  "name": "OCTA — Multi-Vector Fraud Intelligence Platform",
+  "description": "Enterprise cybersecurity and multi-vector fraud detection platform for inspecting suspicious URLs, Android APKs, payment screenshots, voice call transcripts, and SMS/email lures.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
